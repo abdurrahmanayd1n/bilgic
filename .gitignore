@@ -3,3 +3,6 @@ android/out/
 *.jks
 .claude/
 sunucu/siralama.json*
+*.aab
+*.apks
+magaza/

@@ -34,8 +34,13 @@ const koyuMu = () => S.tema === 'koyu' || (S.tema === 'oto' && (window.Kabuk ? K
 function temaUygula() {
   const k = koyuMu(); document.documentElement.dataset.tema = k ? 'koyu' : 'acik';
   $('meta[name=theme-color]').content = k ? '#1d1050' : '#ded5ff';
-  window.Kabuk?.cubuk(k);
+  cubukla();
 }
+// Saat ve pil simgeleri: koyu zeminde, renkli soru sahnesinde ve karartılmış pencerede açık renk
+const cubukla = () => window.Kabuk?.cubuk(koyuMu(), koyuMu() || app.className === 'oyun' || !modal.hidden);
+// Android kabuğu saat çubuğunun yüksekliği değişince çağırır
+function ustPay() { document.documentElement.style.setProperty('--pay', (window.Kabuk?.ust() || 0) + 'px'); }
+ustPay();
 gece.addEventListener('change', temaUygula);
 
 const IKON = Object.fromEntries(Object.entries({
@@ -54,7 +59,7 @@ function ekran(html, { geri = null, oyun = '', isler = {}, nav = '' } = {}) {
   nesil++; clearInterval(sayac); modalKapat();
   app.className = oyun ? 'oyun' : nav ? 'navli' : ''; app.style.setProperty('--r', oyun || '');
   app.innerHTML = html; geriIsi = geri; eylem = isler; scrollTo(0, 0);
-  navCiz(nav);
+  navCiz(nav); cubukla();
 }
 const NAV = { ana: ['ev', 'Oyna', () => anaEkran()], etkinlik: ['takvim', 'Etkinlik', () => etkinlikEkrani()], sira: ['kupa', 'Sıralama', () => siraEkrani()], rozet: ['madalya', 'Rozetler', () => rozetEkrani()], profil: ['kisi', 'Profil', () => profilEkrani()] };
 function navCiz(secili) {
@@ -63,8 +68,8 @@ function navCiz(secili) {
 }
 const baslik = (ad, sag = '') => `<div class="ust"><button class="yuv" data-a="geri" aria-label="Geri">${IKON.geri}</button><h1>${ad}</h1>${sag || '<span style="width:48px"></span>'}</div>`;
 let modalEylem = null, modalGeri = null;
-function modalAc(html, isler = {}, geri = modalKapat) { modal.innerHTML = `<div role="dialog" aria-modal="true">${html}</div>`; modal.hidden = false; modalEylem = isler; modalGeri = geri; modal.querySelector('button,input')?.focus({ preventScroll: true }); }
-function modalKapat() { modal.hidden = true; modal.innerHTML = ''; modalEylem = modalGeri = null; }
+function modalAc(html, isler = {}, geri = modalKapat) { modal.innerHTML = `<div role="dialog" aria-modal="true">${html}</div>`; modal.hidden = false; modalEylem = isler; modalGeri = geri; cubukla(); modal.querySelector('button,input')?.focus({ preventScroll: true }); }
+function modalKapat() { modal.hidden = true; modal.innerHTML = ''; modalEylem = modalGeri = null; cubukla(); }
 // Android geri tuşu da bunu çağırır; false dönerse uygulama kapanır.
 function geri() { if (!modal.hidden) { modalGeri?.(); return true; } if (geriIsi) { geriIsi(); return true; } return false; }
 document.addEventListener('click', e => {
@@ -180,10 +185,8 @@ const cikisSor = (metin, evet) => () => modalAc(`<h2>Çıkmak istiyor musun?</h2
 // ---- Ana ekran ----
 const gunKalan = () => { const d = new Date(); const dk = Math.ceil((new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) - d) / 6e4); return `${Math.floor(dk / 60)} sa ${dk % 60} dk`; };
 function anaEkran() {
-  const s = seviye(S.puan), gun = gunAnahtar(), e = gunEtkinlikleri(gun)[0], hazir = S.gunluk.son !== gun;
-  ekran(`<div class="ust">${cuzdan()}<span class="bos"></span><button class="hap ${hazir ? 'nokta' : ''}" style="position:relative;min-height:48px" data-a="gunluk" aria-label="Günlük ödül${hazir ? ', hazır' : ''}">🎁 Ödül</button></div>
-    <button class="kutu satir" data-a="nav:profil">${avatar(S.av, cerceve(S.puan))}<div class="bos"><div>${kacir(benimAd())} · ${s.ad}</div>
-      <div class="soluk">${s.kalan ? `Sonraki unvana ${sayi(s.kalan)} puan` : 'En yüksek unvandasın'}</div><div class="cubuk"><i style="width:${s.oran * 100}%"></i></div></div><b>⭐ ${sayi(S.puan)}</b></button>
+  const gun = gunAnahtar(), e = gunEtkinlikleri(gun)[0], hazir = S.gunluk.son !== gun;
+  ekran(`<div class="ust">${cuzdan()}<span class="bos"></span><button class="hap ${hazir ? 'nokta' : ''}" style="position:relative;min-height:48px" data-a="gunluk" aria-label="Günlük ödül${hazir ? ', hazır' : ''}">🎁</button><button class="profil" data-a="nav:profil" aria-label="Profil, ${kacir(benimAd())}">${avatar(S.av, cerceve(S.puan))}</button></div>
     <button class="afis dev" style="--r:#6d28d9" data-a="online"><span class="canli">${onlineAcik() ? '● Gerçek rakipler' : 'Yakında'}</span><b>Online Yarış</b><span>1'e 1, 5'li ya da arkadaş odası</span><span class="ik">⚔️</span></button>
     <div class="iki"><button class="afis" style="--r:#c2410c" data-a="tek"><b>Tek Başına</b><span>Canın bitene kadar</span><span class="ik">🎯</span></button>
       <button class="afis" style="--r:#1d4ed8" data-a="bot"><b>Botla Yarış</b><span>İnternet gerekmez</span><span class="ik">🤖</span></button></div>
@@ -371,12 +374,15 @@ function profilEkrani() {
   const s = seviye(S.puan), sek = (a, liste, secili) => `<div class="sekme">${liste.map(([v, ad]) => `<button data-a="${a}:${v}" class="${v === secili ? 'sec' : ''}" aria-pressed="${v === secili}">${ad}</button>`).join('')}</div>`;
   const kare = (ik, n, ad) => `<div class="rozet"><span>${ik}</span><div style="font-size:18px">${sayi(n)}</div>${ad}</div>`;
   ekran(`<div class="ust"><h1>Profil</h1></div>
-    <button class="kutu satir" data-a="duzenle">${avatar(S.av, cerceve(S.puan))}<div class="bos"><div>${kacir(benimAd())}</div><div class="soluk">${s.ad} · ${sayi(S.puan)} puan</div></div><span style="color:var(--vurgu)">Düzenle</span></button>
+    <button class="kutu satir" data-a="duzenle">${avatar(S.av, cerceve(S.puan))}<div class="bos"><div>${kacir(benimAd())}</div><div class="soluk">${s.ad} · ${sayi(S.puan)} puan</div><div class="cubuk"><i style="width:${s.oran * 100}%"></i></div><div class="soluk">${s.kalan ? `Sonraki unvana ${sayi(s.kalan)} puan` : 'En yüksek unvandasın'}</div></div><span style="color:var(--vurgu)">Düzenle</span></button>
     <div class="izgara">${kare('✅', S.ist.dogru, 'Doğru')}${kare('❌', S.ist.yanlis, 'Yanlış')}${kare('🏆', S.ist.galibiyet, 'Galibiyet')}</div>
     <h2>Görünüm</h2>${sek('tema', [['oto', 'Telefon'], ['acik', '☀️ Açık'], ['koyu', '🌙 Koyu']], S.tema)}
     <h2>Ses</h2>${sek('ses', [['1', '🔊 Açık'], ['0', '🔇 Kapalı']], S.ses ? '1' : '0')}
-    <button class="ikinci" data-a="yardim">Nasıl oynanır?</button>`,
-  { nav: 'profil', geri: anaEkran, isler: { duzenle: profilModal, yardim, tema(t) { S.tema = t; kaydet(); temaUygula(); profilEkrani(); }, ses(v) { S.ses = v === '1'; kaydet(); ses('dokun'); profilEkrani(); } } });
+    <button class="ikinci" data-a="yardim">Nasıl oynanır?</button><button class="ikinci" data-a="gizlilik">Gizlilik politikası</button>`,
+  { nav: 'profil', geri: anaEkran, isler: { duzenle: profilModal, yardim, gizlilik, tema(t) { S.tema = t; kaydet(); temaUygula(); profilEkrani(); }, ses(v) { S.ses = v === '1'; kaydet(); ses('dokun'); profilEkrani(); } } });
+}
+function gizlilik() {
+  modalAc(`<iframe src="gizlilik.html#${koyuMu() ? 'koyu' : 'acik'}" title="Gizlilik politikası" style="border:0;height:65vh;flex:none"></iframe><button class="ana" data-a="kapat">Kapat</button>`, { kapat: modalKapat });
 }
 function profilModal() {
   let av = S.av;

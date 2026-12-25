@@ -16,6 +16,7 @@ import java.net.URL;
 
 /** Son sürümü indirir ve Android'in kurulum onayını açar. Android yalnız aynı anahtarla imzalı APK'yı üstüne kurar. */
 public class Guncelleyici extends BroadcastReceiver {
+    static final boolean VAR = true;
     private static final String APK = "https://github.com/abdurrahmanayd1n/bilgic/releases/latest/download/bilgic.apk";
 
     /** Ağ kullanır, arka planda çağrılmalı. */

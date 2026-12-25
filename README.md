@@ -29,6 +29,7 @@ node sunucu/test.js     # online sunucu kontrolü
 node sunucu/sunucu.js   # http://localhost:8765, oyun tarayıcıda da açılır
 node ses/paketle.js     # ses/*.mp3 değişince (ffmpeg)
 bash android/build.sh   # APK (Windows, Git Bash, Android SDK 35, build-tools 36.1.0, JDK)
+bash android/build.sh play   # Google Play paketi (AAB), kendini güncellemez
 ```
 
 Yeni sürüm: `AndroidManifest.xml` ve `surum.json` içindeki sürümü artır, APK'yı GitHub sürümüne `bilgic.apk` adıyla ekle, **sonra** `surum.json`'ı `main`'e gönder. Uygulama açılışta bu dosyaya bakıp güncellemeyi sorar.

@@ -173,4 +173,4 @@ function guncelHazir() { const b = modal.querySelector('[data-a=kur]'); if (b) {
 
 temaUygula(); anaEkran();
 if (!S.ad) profilModal();
-if (window.Kabuk?.surum) guncelBak();
+if (window.Kabuk?.guncellenir()) guncelBak();
