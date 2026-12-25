@@ -40,4 +40,7 @@ a.equal(m.gunEkle('2026-12-31', 1), '2027-01-01'); a.equal(m.gunEkle('2028-03-01
 a.deepEqual(m.etkinlikSorulari('2026-12-25', 'islem'), m.etkinlikSorulari('2026-12-25', 'islem'));
 a.equal(new Set(m.gunEtkinlikleri('2026-12-25')).size, 3);
 a.equal(m.madalya(.9), 'altin'); a.equal(m.madalya(.49), null);
+// Yayın bilgisi APK sürümüyle aynı olmalı, yoksa uygulama yanlış güncelleme sorar
+const bildirim = require('node:fs').readFileSync(__dirname + '/android/AndroidManifest.xml', 'utf8'), surum = require('./surum.json');
+a.equal(+bildirim.match(/versionCode="(\d+)"/)[1], surum.kod); a.equal(bildirim.match(/versionName="([^"]+)"/)[1], surum.ad);
 console.log(`Tamam: ${Object.keys(m.KAT).length} kategori, ${toplam} soru`);

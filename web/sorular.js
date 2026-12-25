@@ -417,4 +417,8 @@ const gunEtkinlikleri = gun => karistir(Object.keys(KAT), tohumlu('etk' + gun)).
 const etkinlikSorulari = (gun, kat) => sec(kat, 20, {}, tohumlu(gun + kat));
 const madalya = oran => oran >= .9 ? 'altin' : oran >= .7 ? 'gumus' : oran >= .5 ? 'bronz' : null;
 
-if (typeof module !== 'undefined') module.exports = { KAT, havuz, sec, seviye, canYenile, CAN_MS, gunEkle, gunAnahtar, gunEtkinlikleri, etkinlikSorulari, madalya, anaKat, soruPuani, IL };
+// Sunucu da bunlara bakar: listede olmayan avatar ve tepki kabul edilmez.
+const AVATARLAR = ['🦊', '🦉', '🐼', '🦁', '🐧', '🐱', '👩🏻', '👨🏻', '🧕🏻', '🧔🏻', '👧🏻', '👦🏻'];
+const TEPKI = ['👏', '😂', '😮', '😢', '🔥', '🤝'];
+
+if (typeof module !== 'undefined') module.exports = { KAT, havuz, sec, seviye, canYenile, CAN_MS, gunEkle, gunAnahtar, gunEtkinlikleri, etkinlikSorulari, madalya, anaKat, soruPuani, IL, katBilgi, AVATARLAR, TEPKI };

@@ -2,7 +2,7 @@
 # Gradle'siz derleme: aapt2 + javac + d8 + apksigner. Cikti: android/out/bilgic.apk
 set -e
 cd "$(dirname "$0")"
-node ../test.js
+node ../test.js & t1=$!; node ../sunucu/test.js & t2=$!; wait $t1; wait $t2
 SDK="$LOCALAPPDATA/Android/Sdk"
 BT="$SDK/build-tools/36.1.0"
 JAR="$SDK/platforms/android-35/android.jar"

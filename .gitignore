@@ -2,3 +2,4 @@ android/out/
 *.apk
 *.jks
 .claude/
+sunucu/siralama.json*
