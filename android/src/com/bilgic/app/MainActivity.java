@@ -18,6 +18,8 @@ public class MainActivity extends Activity {
         gece = geceMi(getResources().getConfiguration());
         web = new WebView(this);
         web.setBackgroundColor(getColor(R.color.zemin));
+        web.setVerticalScrollBarEnabled(false);
+        web.setHorizontalScrollBarEnabled(false);
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setDomStorageEnabled(true);
         web.getSettings().setMediaPlaybackRequiresUserGesture(false);

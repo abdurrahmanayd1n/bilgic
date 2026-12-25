@@ -1,6 +1,7 @@
-*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;margin:0;scrollbar-width:none;-webkit-tap-highlight-color:transparent}
 :root{color-scheme:light;--zemin:#f1edff;--zemin2:#ded5ff;--kart:#fff;--kart2:#e8e1ff;--kenar:#d3c8fa;--yazi:#22124f;--soluk:#5f5388;--vurgu:#6a3df0;--vurgu-alt:#4a22c0;--altin:#ffc531;--yesil:#1f8a3b;--kirmizi:#cc2a3b;--sahne:#000;--sahne-oran:72%}
 :root[data-tema=koyu]{color-scheme:dark;--zemin:#120a30;--zemin2:#1d1050;--kart:#261a57;--kart2:#35266f;--kenar:#46358a;--yazi:#f6f3ff;--soluk:#bcb0e8;--vurgu:#7d55f5;--vurgu-alt:#4f2cc0;--sahne:#0d0726;--sahne-oran:38%}
+::-webkit-scrollbar{display:none}
 html,body{height:100%;background:var(--zemin);color:var(--yazi);font-family:system-ui,Roboto,sans-serif;font-weight:600;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
 button,input{font:inherit;color:inherit;border:0}
 button{cursor:pointer;background:none;touch-action:manipulation;transition:transform .1s,box-shadow .1s,background-color .2s}
@@ -23,7 +24,7 @@ button.kutu{width:100%}
 .av.c1{border-color:#c07a3e}.av.c2{border-color:#9fadc0}.av.c3{border-color:var(--altin)}
 .av.k{width:40px;height:40px;font-size:22px;border-width:3px}
 .cubuk{height:12px;background:var(--kart2);border-radius:9px;overflow:hidden;margin-top:8px}.cubuk i{display:block;height:100%;background:linear-gradient(90deg,#ff9d1f,var(--altin));border-radius:9px;transition:width .4s}
-.serit{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:4px 16px;scrollbar-width:none}.serit::-webkit-scrollbar{display:none}
+.serit{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:4px 16px}
 /* renkli kabarık kartlar */
 .afis{border-radius:24px;padding:16px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:4px;background:linear-gradient(135deg,#fff3,#fff0 60%),var(--r);color:#fff;position:relative;overflow:hidden;box-shadow:0 5px 0 #0003,inset 0 -5px 0 #0003;min-height:112px;width:100%;flex:none}
 .afis:active:not(:disabled),.kat:active{transform:translateY(4px)!important;box-shadow:0 1px 0 #0003,inset 0 -3px 0 #0003}
