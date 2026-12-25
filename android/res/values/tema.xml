@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="mor">#5A38D6</color>
+    <color name="gece">#1C0F5C</color>
+    <style name="Tema" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/gece</item>
+        <item name="android:statusBarColor">@color/mor</item>
+        <item name="android:navigationBarColor">@color/gece</item>
+    </style>
+</resources>

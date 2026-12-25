@@ -1,0 +1,4 @@
+android/out/
+*.apk
+*.jks
+.claude/
